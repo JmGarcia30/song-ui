@@ -1,3 +1,4 @@
+// src/components/VideoPlayer.jsx
 import { Avatar, Box, Button, Divider, Typography } from "@mui/material";
 import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
@@ -50,16 +51,16 @@ export default function VideoPlayer({ song }) {
           <Button startIcon={<BookmarkBorderIcon />} sx={{ color: "text.secondary" }}>
             Save
           </Button>
-          <Button startIcon={<FavoriteBorderIcon />} sx={{ color: "#ff3b5c" }}>
+          <Button startIcon={<FavoriteBorderIcon />} sx={{ color: "primary.main" }}>
             6.8k
           </Button>
         </Box>
       </Box>
 
-      <Divider sx={{ borderColor: "rgba(255,255,255,0.05)", mb: 3 }} />
+      <Divider sx={{ mb: 3 }} />
 
       <Box sx={{ display: "flex", gap: 2, mb: 3 }}>
-        <Avatar sx={{ width: 48, height: 48, bgcolor: "#2a2d36" }}>
+        <Avatar sx={{ width: 48, height: 48, bgcolor: "background.paper", color: "text.primary" }}>
           {getInitials(getArtist(song))}
         </Avatar>
         <Box sx={{ flexGrow: 1 }}>
@@ -75,21 +76,21 @@ export default function VideoPlayer({ song }) {
             <Button
               variant="outlined"
               sx={{
-                color: "#fff",
-                borderColor: "rgba(255,255,255,0.2)",
+                color: "text.primary",
+                borderColor: "divider",
                 borderRadius: "8px",
                 px: 3,
                 fontWeight: 600,
-                "&:hover": { borderColor: "#fff" },
+                "&:hover": { borderColor: "text.primary" },
               }}
             >
               Subscribe
             </Button>
           </Box>
 
-          <Typography sx={{ color: "#d0d2db", fontSize: "0.9rem", lineHeight: 1.6 }}>
+          <Typography sx={{ color: "text.secondary", fontSize: "0.9rem", lineHeight: 1.6 }}>
             A beautiful listening experience added to your library. Sit back, relax, and enjoy the music.
-            <Box component="span" sx={{ color: "text.secondary", display: "block", mt: 1, cursor: "pointer", fontWeight: 600 }}>
+            <Box component="span" sx={{ display: "block", mt: 1, cursor: "pointer", fontWeight: 600 }}>
               SHOW MORE
             </Box>
           </Typography>

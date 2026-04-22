@@ -1,14 +1,9 @@
+// src/utils/helpers.js
 const API_BASE = import.meta.env.VITE_API_BASE || "";
 const API_URL = import.meta.env.VITE_API_URL || "";
 
 const FALLBACK_THUMB =
   "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop";
-
-const LIGAYA_THUMB =
-  "https://thepopblogph.com/wp-content/uploads/2025/11/tpb-cover-5.png";
-
-const SHAKE_YER_HEAD_THUMB =
-  "https://i.ytimg.com/vi/BPoY0yxZGFA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCyiZF6kd8YZioIwjZ08K8VwtmqzQ";
 
 const LOCAL_FALLBACKS = [
   "https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop",
@@ -76,22 +71,21 @@ function extractYouTubeId(url = "") {
 function getYouTubeThumbFromVideoUrl(videoUrl = "") {
   const id = extractYouTubeId(videoUrl);
   if (!id) return "";
-  return `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+  // hqdefault is much more reliable than maxresdefault and prevents sizing issues
+  return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
 }
 
 function getThumb(song, idx = 0) {
-  const title = (song?.title || song?.name || song?.songName || "").trim().toLowerCase();
+  // First, if it's a YouTube video, always fetch the actual YouTube thumbnail
+  const ytThumb = getYouTubeThumbFromVideoUrl(getVideoUrl(song));
+  if (ytThumb) return ytThumb;
 
-  if (title === "ligaya") return LIGAYA_THUMB;
-  if (title === "shake yer head") return SHAKE_YER_HEAD_THUMB;
-
+  // Otherwise fallback to fields provided in DB
   for (const field of THUMB_FIELDS) {
     if (song?.[field]) return absolutizeUrl(song[field]);
   }
 
-  const ytThumb = getYouTubeThumbFromVideoUrl(getVideoUrl(song));
-  if (ytThumb) return ytThumb;
-
+  // Final fallback
   return LOCAL_FALLBACKS[idx % LOCAL_FALLBACKS.length] || FALLBACK_THUMB;
 }
 
@@ -117,8 +111,6 @@ export {
   API_BASE,
   API_URL,
   FALLBACK_THUMB,
-  LIGAYA_THUMB,
-  SHAKE_YER_HEAD_THUMB,
   LOCAL_FALLBACKS,
   THUMB_FIELDS,
   normalizeSongs,

@@ -1,3 +1,4 @@
+// src/components/RelatedVideos.jsx
 import { Avatar, Box, Typography } from "@mui/material";
 import { FALLBACK_THUMB, LOCAL_FALLBACKS, extractYouTubeId, getArtist, getInitials, getThumb, getTitle, getVideoUrl } from "../utils/helpers.js";
 
@@ -38,7 +39,7 @@ export default function RelatedVideos({ videos, onSelect }) {
               {getTitle(song, idx)}
             </Typography>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              <Avatar sx={{ width: 18, height: 18, fontSize: 8, bgcolor: "#2a2d36" }}>
+              <Avatar sx={{ width: 18, height: 18, fontSize: 8, bgcolor: "background.paper", color: "text.primary" }}>
                 {getInitials(getArtist(song))}
               </Avatar>
               <Typography sx={{ color: "text.secondary", fontSize: "0.85rem" }}>

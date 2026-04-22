@@ -1,16 +1,16 @@
+// src/components/AddSongForm.jsx
 import { Button, CircularProgress, TextField } from "@mui/material";
 import AddBoxOutlinedIcon from "@mui/icons-material/AddBoxOutlined";
 
 const textFieldStyles = {
   "& .MuiOutlinedInput-root": {
-    bgcolor: "#12141a",
+    bgcolor: "background.default",
     borderRadius: "8px",
-    color: "#fff",
-    "& fieldset": { borderColor: "rgba(255,255,255,0.1)" },
-    "&:hover fieldset": { borderColor: "rgba(255,255,255,0.2)" },
-    "&.Mui-focused fieldset": { borderColor: "#ff3b5c" },
+    "& fieldset": { borderColor: "divider" },
+    "&:hover fieldset": { borderColor: "text.secondary" },
+    "&.Mui-focused fieldset": { borderColor: "primary.main" },
   },
-  "& input::placeholder": { color: "#6a6d7a", opacity: 1, fontSize: "0.85rem" },
+  "& input::placeholder": { color: "text.secondary", opacity: 1, fontSize: "0.85rem" },
 };
 
 export default function AddSongForm({ newSong, setNewSong, onAddSong, isSubmitting }) {
@@ -56,14 +56,6 @@ export default function AddSongForm({ newSong, setNewSong, onAddSong, isSubmitti
         sx={textFieldStyles}
         disabled={isSubmitting}
       />
-      <TextField
-        placeholder="Custom Thumbnail URL"
-        size="small"
-        value={newSong.thumbnailUrl}
-        onChange={(e) => setNewSong({ ...newSong, thumbnailUrl: e.target.value })}
-        sx={textFieldStyles}
-        disabled={isSubmitting}
-      />
 
       <Button
         variant="contained"
@@ -73,11 +65,12 @@ export default function AddSongForm({ newSong, setNewSong, onAddSong, isSubmitti
         startIcon={isSubmitting ? <CircularProgress size={20} color="inherit" /> : <AddBoxOutlinedIcon />}
         sx={{
           mt: 1,
-          bgcolor: "#ff3b5c",
+          bgcolor: "primary.main",
+          color: "#fff",
           fontWeight: 600,
           borderRadius: "8px",
-          "&:hover": { bgcolor: "#ff2248" },
-          "&.Mui-disabled": { bgcolor: "#ff3b5c", opacity: 0.7, color: "#fff" },
+          "&:hover": { bgcolor: "primary.dark" },
+          "&.Mui-disabled": { bgcolor: "primary.main", opacity: 0.7, color: "#fff" },
         }}
       >
         {isSubmitting ? "Saving..." : "Add Song"}
